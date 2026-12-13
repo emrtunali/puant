@@ -99,6 +99,7 @@ def update_weather(
     """Reanalysis weather for training (``archive``) or day-ahead forecasts for backtests
     (``dayahead``), stored as ``weather_<kind>.parquet``."""
     name = f"weather_{kind}"
+    RAW.mkdir(parents=True, exist_ok=True)  # a fresh CI checkout has no data/raw yet
     last = _last_day(name)
     start = (last + timedelta(days=1)) if last else (start or WEATHER_START)
     end = end or (date.today() - timedelta(days=6 if kind == "archive" else 0))
